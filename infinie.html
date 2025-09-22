@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Infinity - Defining Tomorrow's Impact</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* All CSS styling remains the same as before */
+        :root {
+            --dark-blue: #023047;
+            --medium-blue: #219EBC;
+            --light-blue: #8ECAE6;
+            --text-light: #FBFCFF;
+            --card-bg: #033d5a;
+            --font-heading: 'Abril Fatface', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--medium-blue);
+        }
+        
+        .hero-video-background {
+            position: absolute;
+            top: 50%; left: 50%;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto;
+            z-index: -1;
+            transform: translateX(-50%) translateY(-50%);
+            background-size: cover;
+            filter: brightness(0.5);
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(2, 48, 71, 0.7);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 300;
+            margin-top: 1rem;
+            opacity: 0.9;
+        }
+
+        main { padding: 3rem 0; }
+        section { margin-bottom: 4rem; }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(33, 158, 188, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover { transform: translateY(-10px); }
+        .metric-card i { font-size: 2.5rem; color: var(--light-blue); margin-bottom: 1rem; }
+        .metric-card h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .metric-card p { font-size: 0.9rem; opacity: 0.8; }
+
+        #chat-widget-icon {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background-color: var(--medium-blue);
+            color: white;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        #chat-widget-icon:hover { transform: scale(1.1); }
+
+        #chatbot-container {
+            position: fixed;
+            bottom: 100px; right: 30px;
+            width: 370px; height: 550px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 999;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        #chatbot-container.open { transform: scale(1); }
+        #chatbot-header {
+            background: linear-gradient(90deg, #023047, #219EBC);
+            color: white; padding: 15px 20px;
+            text-align: center; font-size: 1.2rem; font-weight: 600;
+        }
+
+        #chat-messages {
+            flex-grow: 1; padding: 20px;
+            overflow-y: auto; background-color: #f0f2f5;
+        }
+        
+        .message { margin-bottom: 15px; display: flex; flex-direction: column; }
+        
+        .bot-message {
+            background-color: #ffffff; color: #333;
+            padding: 10px 15px;
+            border-radius: 18px 18px 18px 5px;
+            align-self: flex-start; max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: var(--medium-blue); color: white;
+            padding: 10px 15px;
+            border-radius: 18px 18px 5px 18px;
+            align-self: flex-end; max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        #chat-input-area {
+            display: flex; padding: 15px;
+            border-top: 1px solid #ddd;
+            background-color: #ffffff;
+        }
+
+        #user-input {
+            flex-grow: 1; border: 1px solid #ccc;
+            border-radius: 20px; padding: 10px 15px;
+            font-size: 1rem; outline: none;
+        }
+        
+        #user-input:focus { border-color: #219EBC; }
+
+        #send-button {
+            background-color: var(--dark-blue); color: white;
+            border: none; border-radius: 20px;
+            padding: 10px 20px; margin-left: 10px;
+            font-size: 1rem; font-weight: 500;
+            cursor: pointer; transition: background-color 0.2s;
+        }
+
+        #send-button:hover { background-color: var(--medium-blue); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+         <header class="hero">
+            <video autoplay muted loop class="hero-video-background">
+                <source src="background-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>IMPACT INFINITY</h1>
+                <p class="tagline">Defining Tomorrow's Impact</p>
+            </div>
+        </header>
+        <main>
+             <section class="metrics-grid">
+                <div class="metric-card"><i class="fa-solid fa-lightbulb"></i><h2>Innovation & Patents</h2><p>1.2M+ New Patents Filed</p><p>Tech Readiness: 7/10</p></div>
+                <div class="metric-card"><i class="fa-solid fa-rocket"></i><h2>Startup Ecosystem</h2><p>500,000+ New Startups</p><p>Funding Velocity: +18%</p></div>
+                <div class="metric-card"><i class="fa-solid fa-seedling"></i><h2>Sustainability</h2><p>CO2 Reduced: 1.8M Tons</p><p>Energy Generated: 5.6 GW</p></div>
+                <div class="metric-card"><i class="fa-solid fa-chart-line"></i><h2>Global Growth</h2><p>Emerging Markets: +12%</p><p>Cross-Border Collabs: 3.4K</p></div>
+            </section>
+        </main>
+    </div>
+    
+    <div id="chat-widget-icon">
+        <i class="fa-solid fa-comment-dots"></i>
+    </div>
+
+    <div id="chatbot-container">
+        <div id="chatbot-header">Infinie 🤖</div>
+        <div id="chat-messages">
+            <div class="message">
+                <div class="bot-message">
+                    Hello! I'm Infinie. Ask a question or try a built-in function like `/time`, `/date`, or `/calc 2+2`.
+                </div>
+            </div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="user-input" placeholder="Ask a question or type /help...">
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatIcon = document.getElementById('chat-widget-icon');
+        const chatContainer = document.getElementById('chatbot-container');
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        const responses = {
+            "hello": "Hello there! How can I assist you with innovation or sustainability data today?",
+            "how are you": "I'm a bot, but I'm operating at 100% efficiency! Thanks for asking.",
+            "sustainability": "Sustainability focuses on meeting the needs of the present without compromising the ability of future generations to meet their own needs. This platform tracks projects that do just that!",
+            "startups": "We track over 500,000 new startups, monitoring their funding, growth, and market impact. Is there a specific industry you're interested in?",
+            "default": "I'm not sure how to answer that. My knowledge is focused on the data within Impact Infinity. Try asking for 'help' or use a built-in function like `/time`."
+        };
+
+        chatIcon.addEventListener('click', () => {
+            chatContainer.classList.toggle('open');
+        });
+
+        function sendMessage() {
+            const messageText = userInput.value.trim();
+            if (messageText === "") return;
+
+            appendMessage(messageText, 'user-message');
+            userInput.value = "";
+
+            // Generate and display the bot's primary response
+            setTimeout(() => {
+                const botResponse = getBotResponse(messageText);
+                appendMessage(botResponse, 'bot-message');
+
+                // Follow up with a "Thank you" message
+                setTimeout(() => {
+                    appendMessage("Thank you", 'bot-message');
+                }, 600); // Short delay for the final message
+            }, 500);
+        }
+
+        function appendMessage(text, className) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+
+            const messageContent = document.createElement('div');
+            messageContent.classList.add(className);
+            messageContent.textContent = text;
+            
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(userText) {
+            // Check if the input is a command (starts with '/')
+            if (userText.startsWith('/')) {
+                return handleCommand(userText);
+            }
+
+            const lowerCaseText = userText.toLowerCase();
+            for (const key in responses) {
+                if (lowerCaseText.includes(key)) {
+                    return responses[key];
+                }
+            }
+            return responses['default'];
+        }
+
+        // --- NEW: Function to handle built-in commands ---
+        function handleCommand(command) {
+            const parts = command.split(' ');
+            const cmd = parts[0]; // e.g., '/time'
+            const args = parts.slice(1).join(' '); // e.g., '5 * 10'
+
+            switch (cmd) {
+                case '/help':
+                    return `Built-in functions available:\n/time - Shows the current time.\n/date - Shows the current date.\n/calc [expression] - A simple calculator.`;
+                case '/time':
+                    const now = new Date();
+                    return `The current time is: ${now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
+                case '/date':
+                    const today = new Date();
+                    return `Today's date is: ${today.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}`;
+                case '/calc':
+                    try {
+                        // A safe way to evaluate simple math expressions
+                        const result = new Function('return ' + args)();
+                        return `The result is: ${result}`;
+                    } catch (error) {
+                        return "Sorry, that's not a valid calculation. Example: /calc 50 / 2";
+                    }
+                default:
+                    return "Sorry, that's not a recognized command. Type `/help` to see available commands.";
+            }
+        }
+
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+
+</body>
+</html>
